@@ -1,0 +1,9 @@
+:root, .theme-light, .theme-dark {
+    /* Change this value to recolor SoundCloud's original orange UI elements. */
+    --cw-accent: #FF5500;
+    --special-color: var(--cw-accent) !important;
+    --special-rgb: 255, 85, 0 !important;
+    --checkbox-checked-background-color: var(--cw-accent) !important;
+    --checkbox-checked-border-color: var(--cw-accent) !important;
+    --goPlus-color: linear-gradient(135deg, #9f34a9, var(--cw-accent)) !important;
+}

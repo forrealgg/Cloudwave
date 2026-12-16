@@ -1,0 +1,178 @@
+/* Cloudwave injected settings and theme pages */
+#cw-page {
+    box-sizing: border-box;
+    padding: 34px clamp(18px, 5vw, 64px);
+    color: var(--cw-text, #f3f5f8);
+    font-family: Inter, Arial, sans-serif;
+}
+#cw-page *, #cw-page *::before, #cw-page *::after {
+    box-sizing: border-box;
+}
+#cw-page .cw-panel {
+    width: min(900px, 100%);
+    margin: 0 auto;
+    padding-bottom: 48px;
+}
+#cw-page .cw-panel-heading {
+    margin: 0 0 24px;
+}
+#cw-page .cw-panel-heading h2 {
+    margin: 0 0 7px;
+    color: inherit;
+    font-size: 26px;
+    font-weight: 700;
+}
+#cw-page .cw-panel-heading p,
+#cw-page .cw-field-description {
+    margin: 0;
+    color: var(--cw-muted, #9aa4b2);
+    font-size: 13px;
+    line-height: 1.55;
+}
+#cw-page .cw-panel-card {
+    margin: 0 0 16px;
+    padding: 22px;
+    border: 1px solid var(--cw-border, #303946);
+    border-radius: 12px;
+    background: var(--cw-panel, #191d24);
+}
+#cw-page .cw-field-label {
+    display: block;
+    margin: 0 0 9px;
+    color: var(--cw-text, #f3f5f8);
+    font-size: 13px;
+    font-weight: 650;
+}
+#cw-page .cw-select {
+    width: 100%;
+    min-height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--cw-border, #303946);
+    border-radius: 8px;
+    outline: none;
+    background: var(--cw-card, #202630);
+    color: var(--cw-text, #f3f5f8);
+    font: inherit;
+}
+#cw-page .cw-select:focus,
+#cw-page .cw-code-editor:focus {
+    border-color: var(--cw-accent, #007bf7);
+}
+#cw-page .cw-accent-row,
+#cw-page .cw-setting-row,
+#cw-page .cw-custom-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+#cw-page .cw-accent-row {
+    margin-top: 24px;
+}
+#cw-page input[type="color"] {
+    width: 48px;
+    height: 38px;
+    padding: 3px;
+    border: 1px solid var(--cw-border, #303946);
+    border-radius: 8px;
+    background: var(--cw-card, #202630);
+    cursor: pointer;
+}
+#cw-page .cw-code-editor {
+    display: block;
+    width: 100%;
+    min-height: 330px;
+    margin-top: 18px;
+    padding: 14px;
+    resize: vertical;
+    border: 1px solid var(--cw-border, #303946);
+    border-radius: 8px;
+    outline: none;
+    background: #0b0e13;
+    color: #dce7f3;
+    font: 12px/1.6 Consolas, "Courier New", monospace;
+    tab-size: 4;
+}
+#cw-page .cw-editor-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+    color: var(--cw-muted, #9aa4b2);
+    font-size: 12px;
+}
+#cw-page .cw-secondary-button {
+    padding: 9px 13px;
+    border: 1px solid var(--cw-border, #303946);
+    border-radius: 7px;
+    background: var(--cw-card, #202630);
+    color: var(--cw-text, #f3f5f8);
+    cursor: pointer;
+}
+#cw-page .cw-secondary-button:hover {
+    border-color: var(--cw-accent, #007bf7);
+}
+#cw-page .cw-setting-row {
+    min-height: 68px;
+}
+#cw-page .cw-setting-row + .cw-setting-row {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--cw-border, #303946);
+}
+#cw-page .cw-setting-title {
+    margin-bottom: 5px;
+    color: var(--cw-text, #f3f5f8);
+    font-size: 14px;
+    font-weight: 650;
+}
+#cw-page .cw-switch {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: 44px;
+    height: 25px;
+    cursor: pointer;
+}
+#cw-page .cw-switch input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+#cw-page .cw-switch-track {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: #596270;
+    transition: background .18s ease;
+}
+#cw-page .cw-switch-track::after {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: white;
+    content: "";
+    transition: transform .18s ease;
+}
+#cw-page .cw-switch input:checked + .cw-switch-track {
+    background: var(--cw-accent, #007bf7);
+}
+#cw-page .cw-switch input:checked + .cw-switch-track::after {
+    transform: translateX(19px);
+}
+#cw-page .cw-switch input:focus-visible + .cw-switch-track {
+    outline: 2px solid var(--cw-accent, #007bf7);
+    outline-offset: 3px;
+}
+#cw-page .cw-settings-note {
+    margin-top: 15px;
+    color: var(--cw-muted, #9aa4b2);
+    font-size: 12px;
+}
+#cw-page [hidden] {
+    display: none !important;
+}

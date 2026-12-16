@@ -1,0 +1,14 @@
+a.header__logoLink {
+    position: relative;
+}
+
+a.header__logoLink > div {
+    visibility: hidden;
+}
+
+a.header__logoLink::after {
+    content: "";
+    position: absolute;
+    inset: 0px;
+    background: url("__LOGO__") center / contain no-repeat;
+}

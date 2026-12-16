@@ -1,0 +1,34 @@
+<section class="cw-panel">
+    <div class="cw-panel-heading">
+        <div>
+            <h2>Appearance</h2>
+            <p>Choose how Cloudwave looks. Changes are applied immediately.</p>
+        </div>
+    </div>
+
+    <div class="cw-panel-card">
+        <label class="cw-field-label" for="cw-theme-select">Theme</label>
+        <select id="cw-theme-select" class="cw-select">
+            <option value="Dark">Dark (Default)</option>
+            <option value="Amoled">Amoled</option>
+            <option value="Rain">Rain</option>
+            <option value="Custom">Custom</option>
+        </select>
+        <p class="cw-field-description">Accent colors are configured separately in CSS using <code>--cw-accent</code>.</p>
+    </div>
+
+    <div id="cw-custom-css-wrap" class="cw-panel-card" hidden>
+        <div class="cw-custom-heading">
+            <div>
+                <label class="cw-field-label" for="cw-custom-css">Custom CSS</label>
+                <p class="cw-field-description">Your CSS is saved locally and applied on top of SoundCloud.</p>
+            </div>
+            <button type="button" id="cw-reset-custom-css" class="cw-secondary-button">Reset to Dark</button>
+        </div>
+        <textarea id="cw-custom-css" class="cw-code-editor" spellcheck="false"></textarea>
+        <div class="cw-editor-footer">
+            <span>CSS is applied as you type.</span>
+            <span id="cw-theme-status" role="status">Ready</span>
+        </div>
+    </div>
+</section>

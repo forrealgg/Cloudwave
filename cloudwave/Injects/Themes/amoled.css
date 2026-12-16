@@ -1,0 +1,14 @@
+:root {
+    color-scheme: dark;
+    --cw-bg: #000000;
+    --cw-panel: #050505;
+    --cw-card: #0b0b0b;
+    --cw-text: #f5f5f5;
+    --cw-muted: #929292;
+    --cw-border: #242424;
+    --cw-accent: #ffffff;
+}
+html, body {
+    background-color: #000000 !important;
+    color: var(--cw-text);
+}

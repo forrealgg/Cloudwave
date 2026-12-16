@@ -1,0 +1,4 @@
+pywebview
+discord-rpc
+pystray
+Pillow
