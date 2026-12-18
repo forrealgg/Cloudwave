@@ -1,0 +1,62 @@
+<section class="cw-live-lyrics" id="cw-live-lyrics">
+    <div id="cw-lv-root"></div>
+
+    <div class="cw-lyrics-actions">
+        <button type="button" id="cw-live-lyrics-mini" class="cw-lyrics-button">
+            Mini player
+        </button>
+        <button type="button" id="cw-live-lyrics-close" class="cw-lyrics-button">
+            Close
+        </button>
+    </div>
+</section>
+
+<style>
+/* The lyrics view fills the whole page (see CSS/lyrics-view.css). */
+#cw-page:has(> .cw-live-lyrics) {
+    padding: 0;
+    overflow: hidden !important;
+}
+
+.cw-live-lyrics {
+    position: absolute;
+    inset: 0;
+}
+
+.cw-live-lyrics #cw-lv-root {
+    position: absolute;
+    inset: 0;
+}
+
+.cw-lyrics-actions {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    display: flex;
+    gap: 8px;
+    opacity: 0.3;
+    transition: opacity 0.2s ease;
+}
+
+.cw-live-lyrics:hover .cw-lyrics-actions,
+.cw-lyrics-actions:focus-within {
+    opacity: 1;
+}
+
+.cw-lyrics-button {
+    padding: 8px 13px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.07);
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+}
+
+.cw-lyrics-button:hover {
+    border-color: var(--cw-accent, #007bf7);
+    background: rgba(255, 255, 255, 0.12);
+}
+</style>

@@ -1,0 +1,15 @@
+/* Cloudwave fonts. __FONT_REGULAR__ and __FONT_BOLD__ are replaced with
+   embedded data: URIs by app.py (SoundCloud is https, so file paths are blocked). */
+@font-face {
+    font-family: "Cloudwave Sohne";
+    src: url("__FONT_REGULAR__") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Cloudwave Sohne";
+    src: url("__FONT_BOLD__") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+}

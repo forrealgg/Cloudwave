@@ -1,0 +1,264 @@
+
+/* Cloudwave: shared live-lyrics layout.
+   Used by the Live Lyrics page and the mini window. */
+
+.cwv {
+    --k: 1;
+    --art: 41cqmin;
+    --col: 62cqmin;
+    --top: 31.5cqh;
+    --gap: 22cqmin;
+
+    position: relative;
+    width: 100%;
+    height: 100%;
+    container-type: size;
+    overflow: hidden;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #1c2838 0%, #1a212c 45%, #1a1d23 100%);
+    color: #fff;
+    font-family: "Cloudwave Sohne", Inter, "Segoe UI", system-ui, sans-serif;
+    font-weight: 400;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: default;
+}
+
+.cwv *,
+.cwv *::before,
+.cwv *::after {
+    box-sizing: border-box;
+}
+
+.cwv-stage {
+    display: flex;
+    justify-content: flex-start;
+    gap: var(--gap);
+    width: 100%;
+    height: 100%;
+    padding-left: 5cqmin;
+    padding-right: 0;
+    overflow: hidden;
+}
+
+/* ---------- left: cover, title, artist ---------- */
+
+.cwv-left {
+    flex: 0 0 auto;
+    align-self: center;
+    width: var(--art);
+}
+
+.cwv-art {
+    position: relative;
+    width: var(--art);
+    height: var(--art);
+    overflow: hidden;
+    border-radius: calc(var(--art) * 0.11);
+    background: linear-gradient(135deg, #3a4a63, #232c3b);
+    box-shadow: 0 1.6cqmin 4.5cqmin rgba(0, 0, 0, 0.5);
+}
+
+.cwv-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    -webkit-user-drag: none;
+}
+
+.cwv-art.empty img {
+    visibility: hidden;
+}
+
+.cwv-art.empty::after {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.28);
+    font-size: calc(var(--art) * 0.4);
+    content: "\266B";
+}
+
+.cwv-title,
+.cwv-artist {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-shadow: 0 0.35cqmin 1cqmin rgba(0, 0, 0, 0.55);
+}
+
+.cwv-title {
+    margin-top: 1.6cqmin;
+    font-size: calc(5.5cqmin * var(--k));
+    line-height: 1.2;
+}
+
+.cwv-artist {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: calc(3.9cqmin * var(--k));
+    line-height: 1.2;
+}
+
+/* ---------- right: lyrics ---------- */
+
+.cwv-lyrics {
+    position: relative;
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    max-width: none;
+    height: 100%;
+    padding-top: var(--top);
+    padding-right: 2cqmin;
+    overflow: hidden;
+}
+
+.cwv-lines {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.cwv-line {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: -0.22em 0;
+    padding: 0.22em 0;
+
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    font-size: 0;
+    line-height: 1.14;
+    color: #fff;
+    opacity: 0;
+
+    text-shadow: 0 0.08em 0.24em rgba(0, 0, 0, 0.75);
+
+    /* Smooth resize and lyric transitions. */
+    transition:
+        font-size 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.35s ease;
+}
+
+.cwv-line.enter,
+.cwv-line.past {
+    font-size: 0;
+    opacity: 0;
+}
+
+.cwv-line.s0 {
+    font-size: calc(4cqmin * var(--k));
+    opacity: 1;
+
+    text-shadow:
+        0 0 0.55em rgba(255, 255, 255, 0.14),
+        0 0.08em 0.24em rgba(0, 0, 0, 0.65);
+}
+
+.cwv-line.s1 {
+    font-size: calc(2.8cqmin * var(--k));
+    opacity: 0.5;
+}
+
+.cwv-line.s2 {
+    font-size: calc(2.3cqmin * var(--k));
+    opacity: 0.26;
+}
+
+.cwv-line.s3 {
+    font-size: calc(1.8cqmin * var(--k));
+    opacity: 0.13;
+}
+
+.cwv-lines.noanim .cwv-line {
+    transition: none;
+}
+
+.cwv-status {
+    color: rgba(255, 255, 255, 0.45);
+    font-size: calc(4cqmin * var(--k));
+    line-height: 1.3;
+    text-shadow: 0 0.35cqmin 1cqmin rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- lyrics without timestamps ---------- */
+
+.cwv-plain {
+    position: absolute;
+    top: 8cqh;
+    right: 0;
+    bottom: 8cqh;
+    left: 0;
+
+    overflow-y: auto;
+    white-space: pre-wrap;
+
+    color: rgba(255, 255, 255, 0.7);
+    font-size: calc(3.8cqmin * var(--k));
+    line-height: 1.5;
+
+    scrollbar-width: none;
+
+    text-shadow: 0 0.35cqmin 1cqmin rgba(0, 0, 0, 0.55);
+
+    -webkit-mask-image: linear-gradient(
+        transparent,
+        #000 8%,
+        #000 92%,
+        transparent
+    );
+
+    mask-image: linear-gradient(
+        transparent,
+        #000 8%,
+        #000 92%,
+        transparent
+    );
+}
+
+.cwv-plain::-webkit-scrollbar {
+    display: none;
+}
+
+.cwv-plain[hidden],
+.cwv-status[hidden] {
+    display: none;
+}
+
+/* ---------- mini window ---------- */
+
+.cwv.mini {
+    --k: 1.7;
+    --art: 50cqmin;
+    --col: 0px;
+    --top: 24cqh;
+    --gap: 6cqmin;
+}
+
+.cwv.mini .cwv-stage {
+    padding-left: 5cqmin;
+    padding-right: 0;
+}
+
+.cwv.mini .cwv-lyrics {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    max-width: none;
+    overflow: hidden;
+}
+
+.cwv.mini .cwv-title {
+    font-size: 6.2cqmin;
+}
+
+.cwv.mini .cwv-artist {
+    font-size: 4.6cqmin;
+}

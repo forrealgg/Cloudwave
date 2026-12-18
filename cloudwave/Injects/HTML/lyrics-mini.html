@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cloudwave Lyrics</title>
+<style>
+/* Filled in by app.py -> build_mini_page(): fonts + CSS/lyrics-view.css */
+{{FONTS}}
+{{VIEW_CSS}}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: #1a212c;
+}
+
+#root {
+    position: fixed;
+    inset: 0;
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script>
+{{VIEW_JS}}
+</script>
+
+<script>
+const view = window.CWLyricsView.create(
+    document.getElementById('root'),
+    { mini: true }
+);
+
+// Python pushes the state of the main window's lyrics engine in here.
+window.cwMiniUpdate = state => view.update(state);
+
+view.update({
+    key: null,
+    title: '',
+    artist: '',
+    status: 'Play a track to see its lyrics.',
+    lines: [],
+    active: -1
+});
+</script>
+</body>
+</html>

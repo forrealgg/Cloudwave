@@ -2,7 +2,7 @@ import json
 from urllib.request import urlopen
 
 VERSION_URL = "https://raw.githubusercontent.com/forrealgg/Cloudwave/refs/heads/main/version.json"
-CURRENT_VERSION = "1.000"
+CURRENT_VERSION = "1.100"
 
 def to_numbers(version):
     return tuple(int(part) for part in version.split("."))

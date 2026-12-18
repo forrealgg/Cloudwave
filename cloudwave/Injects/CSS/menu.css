@@ -1,8 +1,10 @@
-#cw-menu {
+#cw-menu,
+#cw-lyrics-menu {
     border-top: 1px solid rgba(128, 128, 128, 0.3);
 }
 
-#cw-menu .cw-tab {
+#cw-menu .cw-tab,
+#cw-lyrics-menu .cw-tab {
     display: block;
     width: 100%;
     text-align: left;
@@ -27,4 +29,9 @@
 
 html.cw-open {
     overflow: hidden;
+}
+
+/* Keep SoundCloud's dropdowns above the Cloudwave pages. */
+.dropdownMenu {
+    z-index: 100000 !important;
 }

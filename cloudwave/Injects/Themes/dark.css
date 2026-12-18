@@ -1,11 +1,11 @@
 :root {
     color-scheme: dark;
-    --cw-bg: #111318;
-    --cw-panel: #191d24;
-    --cw-card: #202630;
+    --cw-bg: #161616;
+    --cw-panel: #222222;
+    --cw-card: #2c2c2c;
     --cw-text: #f3f5f8;
     --cw-muted: #9aa4b2;
-    --cw-border: #303946;
+    --cw-border: #424242;
     --cw-accent: #007bf7;
 }
 html, body {

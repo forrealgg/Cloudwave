@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cloudwave Update</title>
+<style>
+    /* {{FONT_BOLD}}, {{FONT_REGULAR}} and {{LOGO}} are filled in by app.py */
+    @font-face {
+        font-family: "Sohne";
+        src: url("{{FONT_REGULAR}}") format("truetype");
+        font-weight: 400;
+    }
+
+    @font-face {
+        font-family: "Sohne";
+        src: url("{{FONT_BOLD}}") format("truetype");
+        font-weight: 700;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #161616;
+        font-family: "Sohne", "Helvetica Neue", Arial, sans-serif;
+        color: #ffffff;
+        -webkit-font-smoothing: antialiased;
+        user-select: none;
+    }
+
+    /* 1920x1080 stage, scaled to fit the window. Content is centered
+       both horizontally and vertically inside it. */
+    #stage {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 1920px;
+        height: 1080px;
+        transform-origin: center center;
+        transform: translate(-50%, -50%) scale(var(--scale, 1));
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .logo {
+        width: 300px;
+        height: 137px;
+        margin-bottom: 64px;
+        background: url("{{LOGO}}") center / contain no-repeat;
+        /* force the logo to pure white */
+        filter: brightness(0) invert(1);
+    }
+
+    .title {
+        font-weight: 700;
+        font-size: 72px;
+        line-height: 84px;
+        letter-spacing: -0.75px;
+        /* widen the title if your Sohne cut is narrower than the mock-up */
+        transform: scaleX(var(--title-stretch, 1));
+    }
+
+    .subtitle {
+        margin-top: 32px;
+        font-weight: 400;
+        font-size: 34px;
+        line-height: 41px;
+        color: #6b6b6b;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 36px;
+        margin-top: 88px;
+    }
+
+    .button {
+        width: 380px;
+        height: 84px;
+        border: 0;
+        border-radius: 42px;
+        color: #ffffff;
+        font-family: inherit;
+        font-size: 34px;
+        cursor: pointer;
+        outline: none;
+        transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .button:hover {
+        filter: brightness(1.2);
+    }
+
+    .button:active {
+        transform: scale(0.97);
+    }
+
+    .update {
+        font-weight: 400;
+        background: linear-gradient(105deg, #00438f 0%, #002549 100%);
+    }
+
+    .later {
+        font-weight: 400;
+        background: #252525;
+    }
+</style>
+</head>
+<body>
+    <div id="stage">
+        <div class="logo"></div>
+
+        <h1 class="title">Update Available!</h1>
+
+        <p class="subtitle">
+            Update your Cloudwave client<br>
+            for bug fixes and new features.
+        </p>
+
+        <div class="buttons">
+            <button class="button update" onclick="updateNow()">Update</button>
+            <button class="button later" onclick="continueLater()">Later</button>
+        </div>
+    </div>
+
+<script>
+function fit() {
+    const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    document.getElementById('stage').style.setProperty('--scale', scale);
+}
+
+window.addEventListener('resize', fit);
+fit();
+
+function updateNow() {
+    window.pywebview.api.update_now();
+}
+
+function continueLater() {
+    window.pywebview.api.continue_to_cloudwave();
+}
+</script>
+</body>
+</html>

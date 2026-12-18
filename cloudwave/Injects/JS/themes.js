@@ -79,59 +79,68 @@ html, body {
         if (status) status.textContent = message;
     }
 
-    function bindThemes(page) {
+    // Fill the Themes page controls with the saved values each time it opens.
+    function syncThemes(page) {
         const select = page.querySelector('#cw-theme-select');
         const customWrap = page.querySelector('#cw-custom-css-wrap');
         const editor = page.querySelector('#cw-custom-css');
-        const reset = page.querySelector('#cw-reset-custom-css');
-        if (!select || !customWrap || !editor || !reset) return;
+        if (!select || !customWrap || !editor) return;
 
         select.value = prefs.theme;
         editor.value = prefs.custom_css || DEFAULT_DARK_CSS;
         customWrap.hidden = prefs.theme !== 'Custom';
-
-        select.addEventListener('change', async () => {
-            prefs.theme = select.value;
-            customWrap.hidden = prefs.theme !== 'Custom';
-            await applyTheme();
-            saveSoon();
-            setStatus(`${prefs.theme} theme applied`);
-        });
-
-        editor.addEventListener('input', async () => {
-            prefs.custom_css = editor.value;
-            if (prefs.theme === 'Custom') await applyTheme();
-            saveSoon();
-            setStatus('Custom CSS updated');
-        });
-
-        reset.addEventListener('click', async () => {
-            prefs.custom_css = DEFAULT_DARK_CSS;
-            editor.value = DEFAULT_DARK_CSS;
-            if (prefs.theme === 'Custom') await applyTheme();
-            saveSoon();
-            setStatus('Custom CSS reset to Dark');
-        });
     }
 
-    function bindSettings(page) {
+    // Fill the Settings page controls with the saved values each time it opens.
+    function syncSettings(page) {
         const tray = page.querySelector('#cw-setting-tray');
         const discord = page.querySelector('#cw-setting-discord');
         if (!tray || !discord) return;
 
         tray.checked = !!prefs.minimize_to_tray;
         discord.checked = !!prefs.discord_rpc;
-
-        tray.addEventListener('change', () => {
-            prefs.minimize_to_tray = tray.checked;
-            saveSoon();
-        });
-
-        discord.addEventListener('change', () => {
-            prefs.discord_rpc = discord.checked;
-            saveSoon();
-        });
     }
+
+    // Listeners are attached once, to document, so they keep working
+    // no matter how or when the page markup is inserted.
+    document.addEventListener('change', async (event) => {
+        const target = event.target;
+
+        if (target.id === 'cw-theme-select') {
+            prefs.theme = target.value;
+            const wrap = document.getElementById('cw-custom-css-wrap');
+            if (wrap) wrap.hidden = prefs.theme !== 'Custom';
+            await applyTheme();
+            saveSoon();
+            setStatus(`${prefs.theme} theme applied`);
+        } else if (target.id === 'cw-setting-tray') {
+            prefs.minimize_to_tray = target.checked;
+            saveSoon();
+        } else if (target.id === 'cw-setting-discord') {
+            prefs.discord_rpc = target.checked;
+            saveSoon();
+        }
+    });
+
+    document.addEventListener('input', async (event) => {
+        if (event.target.id !== 'cw-custom-css') return;
+
+        prefs.custom_css = event.target.value;
+        if (prefs.theme === 'Custom') await applyTheme();
+        saveSoon();
+        setStatus('Custom CSS updated');
+    });
+
+    document.addEventListener('click', async (event) => {
+        if (!event.target.closest('#cw-reset-custom-css')) return;
+
+        prefs.custom_css = DEFAULT_DARK_CSS;
+        const editor = document.getElementById('cw-custom-css');
+        if (editor) editor.value = DEFAULT_DARK_CSS;
+        if (prefs.theme === 'Custom') await applyTheme();
+        saveSoon();
+        setStatus('Custom CSS reset to Dark');
+    });
 
     async function loadPreferences() {
         if (window.pywebview?.api?.get_preferences) {
@@ -152,10 +161,11 @@ html, body {
     document.addEventListener('cloudwave:page-open', event => {
         const { id, page } = event.detail || {};
         if (!page) return;
-        if (id === 'themes') bindThemes(page);
-        if (id === 'settings') bindSettings(page);
+        if (id === 'themes') syncThemes(page);
+        if (id === 'settings') syncSettings(page);
     });
 
-    document.addEventListener('pywebviewready', loadPreferences);
+    // pywebview fires this event on window, not document.
+    window.addEventListener('pywebviewready', loadPreferences);
     if (window.pywebview?.api) loadPreferences();
 })();

@@ -1,4 +1,3 @@
-
 import logging
 import threading
 import time
@@ -81,7 +80,38 @@ class DiscordRPC:
             self.rpc = None
             return False
 
+    def _update_idle(self):
+        """Shown while nothing is playing (paused), without any track info."""
+        signature = ("idle",)
+
+        if signature == self.last_signature:
+            return
+
+        kwargs = {
+            "name": "Cloudwave",
+            "details": "Idling",
+            "act_type": discordrpc.Activity.Listening,
+            "large_image": "cloudwave",
+            "large_text": "Cloudwave"
+        }
+
+        if CLOUDWAVE_URL.startswith("https://"):
+            kwargs["buttons"] = [
+                button("Get Cloudwave", CLOUDWAVE_URL)
+            ]
+
+        self.rpc.set_activity(**kwargs)
+
+        self.last_signature = signature
+
+        log.info("Updated Discord activity: idling")
+
     def _update_activity(self, track):
+        # Paused: don't show the track, just show that we're idling.
+        if not track.get("playing"):
+            self._update_idle()
+            return
+
         title = str(
             track.get("title") or "Unknown track"
         ).strip()
@@ -91,7 +121,6 @@ class DiscordRPC:
         ).strip()
 
         artwork = track.get("artwork")
-        playing = bool(track.get("playing"))
 
         if len(title) < 2:
             title = "Unknown track"
@@ -108,12 +137,22 @@ class DiscordRPC:
             title,
             author,
             artwork,
-            playing,
+            True,
             track.get("url")
         )
 
         if signature == self.last_signature:
             return
+
+        current = max(
+            0,
+            int(track.get("currentSeconds") or 0)
+        )
+
+        duration = max(
+            0,
+            int(track.get("durationSeconds") or 0)
+        )
 
         kwargs = {
             "name": "Cloudwave",
@@ -121,28 +160,16 @@ class DiscordRPC:
             "state": author[:128],
             "act_type": discordrpc.Activity.Listening,
             "large_image": artwork or "cloudwave",
-            "large_text": "Listening on Cloudwave"
+            "large_text": "Listening on Cloudwave",
+            "small_image": "cloudwave",
+            "small_text": "Cloudwave"
         }
 
-        if playing:
-            current = max(
-                0,
-                int(track.get("currentSeconds") or 0)
-            )
+        if duration > 0:
+            start = int(time.time()) - current
 
-            duration = max(
-                0,
-                int(track.get("durationSeconds") or 0)
-            )
-
-            if duration > 0:
-                start = int(time.time()) - current
-
-                kwargs["ts_start"] = start
-                kwargs["ts_end"] = start + duration
-
-        else:
-            kwargs["state"] = f"{author[:105]} • Paused"
+            kwargs["ts_start"] = start
+            kwargs["ts_end"] = start + duration
 
         buttons = []
 
@@ -168,8 +195,6 @@ class DiscordRPC:
 
         if buttons:
             kwargs["buttons"] = buttons[:2]
-
-        print("Artwork:", artwork)
 
         self.rpc.set_activity(**kwargs)
 
